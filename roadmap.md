@@ -1,4 +1,5 @@
 # Tasks
+- [x] Replace catalogue photos with the six supplied originals, separate Google Azul and Google Preta, and preserve each WhatsApp enquiry.
 - [x] Show approved per-model pricing and purchase conditions, and verify the WhatsApp journey.
 - [ ] Make photo and video addresses portable to GitHub/Vercel and verify media loads.
 - [x] Build the PlacaSmartNF page using the supplied identity, photographs and WhatsApp contact.

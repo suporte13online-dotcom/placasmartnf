@@ -6,11 +6,12 @@ import { instagramUrl, whatsappUrl } from "@/lib/contact";
 import { mediaUrl } from "@/lib/media";
 import { plaquePrice, purchaseConditions } from "@/lib/purchase";
 import hero from "@/assets/hero.jpg.asset.json";
-import google from "@/assets/google.jpg.asset.json";
-import instagram from "@/assets/instagram.jpg.asset.json";
-import cardapio from "@/assets/cardapio.jpg.asset.json";
-import pix from "@/assets/pix.jpg.asset.json";
-import wifi from "@/assets/wifi.jpg.asset.json";
+import googleAzul from "@/assets/google-azul-atual.jpeg.asset.json";
+import googlePreta from "@/assets/google-preta-atual.jpeg.asset.json";
+import instagram from "@/assets/instagram-atual.jpeg.asset.json";
+import cardapio from "@/assets/cardapio-atual.jpeg.asset.json";
+import pix from "@/assets/pix-atual.jpeg.asset.json";
+import wifi from "@/assets/wifi-atual.jpeg.asset.json";
 import videoApresentacao from "@/assets/video-apresentacao.mp4.asset.json";
 import videoPoster from "@/assets/video-apresentacao-poster.jpg.asset.json";
 import videoConexao from "@/assets/video-conexao.mp4.asset.json";
@@ -35,7 +36,8 @@ function Brand() {
 }
 
 const products = [
-  { name: "Google", tag: "Mais avaliações", image: mediaUrl(google), description: "Facilite as avaliações dos seus clientes e fortaleça a presença do seu negócio no Google." },
+  { name: "Google Azul", tag: "Mais avaliações", image: mediaUrl(googleAzul), description: "Facilite as avaliações dos seus clientes e fortaleça a presença do seu negócio no Google." },
+  { name: "Google Preta", tag: "Mais avaliações", image: mediaUrl(googlePreta), description: "Facilite as avaliações dos seus clientes e fortaleça a presença do seu negócio no Google." },
   { name: "Instagram", tag: "Mais conexões", image: mediaUrl(instagram), description: "Conecte seus clientes ao seu perfil e transforme cada visita em uma nova conexão." },
   { name: "Cardápio", tag: "Mais praticidade", image: mediaUrl(cardapio), description: "Seu cardápio digital ao alcance de um toque. Uma experiência prática à mesa." },
   { name: "Pix", tag: "Mais agilidade", image: mediaUrl(pix), description: "Deixe o acesso ao pagamento via Pix mais simples e prático para seus clientes." },
@@ -88,7 +90,7 @@ function Index() {
       <section id="plaquinhas" className="catalog">
         <div className="container-page">
           <div className="catalog-top"><div><span className="eyebrow">CONEXÕES INTELIGENTES, POSSIBILIDADES REAIS</span><h2 className="section-heading">Uma plaquinha.<br />Novas possibilidades.</h2></div><p className="paper-description">Escolha a solução que combina com o seu negócio. Mais facilidade para seus clientes, mais oportunidades para você.</p></div>
-          <div className="product-grid">{products.map(product => <article key={product.name} className="product"><img className={`product-photo ${product.name === "Google" ? "google" : ""}`} src={product.image} alt={`Plaquinha inteligente ${product.name} com NFC e QR Code${product.name === "Google" ? ", modelos azul e preto" : ""}`} loading="lazy" /><div className="product-body"><span className="product-tag">{product.tag}</span><h3>{product.name}</h3><p>{product.description}</p><div className="product-pricing"><strong>{plaquePrice}</strong><span>{purchaseConditions.includedServices.join(" e ")} incluídas</span></div><a className="product-link" href={whatsappUrl(product.name)} target="_blank" rel="noopener noreferrer" aria-label={`Quero minha plaquinha ${product.name}`}>QUERO ESSA PLAQUINHA <ArrowUpRight size={17} /></a></div></article>)}</div>
+          <div className="product-grid">{products.map(product => <article key={product.name} className="product"><img className="product-photo" src={product.image} alt={`Plaquinha inteligente ${product.name} com NFC e QR Code`} loading="lazy" /><div className="product-body"><span className="product-tag">{product.tag}</span><h3>{product.name}</h3><p>{product.description}</p><div className="product-pricing"><strong>{plaquePrice}</strong><span>{purchaseConditions.includedServices.join(" e ")} incluídas</span></div><a className="product-link" href={whatsappUrl(product.name)} target="_blank" rel="noopener noreferrer" aria-label={`Quero minha plaquinha ${product.name}`}>QUERO ESSA PLAQUINHA <ArrowUpRight size={17} /></a></div></article>)}</div>
         </div>
       </section>
       <section id="condicoes" className="purchase-section" aria-labelledby="purchase-heading">
