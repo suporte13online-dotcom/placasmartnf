@@ -12,6 +12,7 @@ import instagram from "@/assets/instagram-atual.jpeg.asset.json";
 import cardapio from "@/assets/cardapio-atual.jpeg.asset.json";
 import pix from "@/assets/pix-atual.jpeg.asset.json";
 import wifi from "@/assets/wifi-atual.jpeg.asset.json";
+import whatsapp from "@/assets/whatsapp-atual.jpeg.asset.json";
 import videoApresentacao from "@/assets/video-apresentacao.mp4.asset.json";
 import videoPoster from "@/assets/video-apresentacao-poster.jpg.asset.json";
 import videoConexao from "@/assets/video-conexao.mp4.asset.json";
@@ -42,6 +43,7 @@ const products = [
   { name: "Cardápio", tag: "Mais praticidade", image: mediaUrl(cardapio), description: "Seu cardápio digital ao alcance de um toque. Uma experiência prática à mesa." },
   { name: "Pix", tag: "Mais agilidade", image: mediaUrl(pix), description: "Deixe o acesso ao pagamento via Pix mais simples e prático para seus clientes." },
   { name: "Wi-Fi", tag: "Mais hospitalidade", image: mediaUrl(wifi), description: "Compartilhe a senha do seu Wi-Fi com um toque. Seus clientes conectam sozinhos, sem precisar perguntar." },
+  { name: "WhatsApp", tag: "Mais atendimento", image: mediaUrl(whatsapp), description: "Abra a conversa com seu negócio direto no WhatsApp. O cliente aproxima o celular ou escaneia o QR Code e fala com você na hora." },
 ];
 
 const faqs = [
