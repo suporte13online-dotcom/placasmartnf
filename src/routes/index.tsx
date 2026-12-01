@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Check, ChevronDown, CreditCard, Instagram, Menu, MessageCircle, Nfc, QrCode, Smartphone, MapPin, Truck, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { instagramUrl, whatsappUrl } from "@/lib/contact";
 import { mediaUrl } from "@/lib/media";
+import { GENERAL_INTEREST, type InterestProduct, type InterestSource } from "@/lib/interest";
+import { savePlaqueInterest } from "@/lib/interest.functions";
 import { plaquePrice, purchaseConditions } from "@/lib/purchase";
 import hero from "@/assets/hero.jpg.asset.json";
 import googleAzul from "@/assets/google-azul-atual.jpeg.asset.json";
@@ -44,7 +47,7 @@ const products = [
   { name: "Pix", tag: "Mais agilidade", image: mediaUrl(pix), description: "Deixe o acesso ao pagamento via Pix mais simples e prático para seus clientes." },
   { name: "Wi-Fi", tag: "Mais hospitalidade", image: mediaUrl(wifi), description: "Compartilhe a senha do seu Wi-Fi com um toque. Seus clientes conectam sozinhos, sem precisar perguntar." },
   { name: "WhatsApp", tag: "Mais atendimento", image: mediaUrl(whatsapp), description: "Abra a conversa com seu negócio direto no WhatsApp. O cliente aproxima o celular ou escaneia o QR Code e fala com você na hora." },
-];
+] as const;
 
 const faqs = [
   { q: "Funciona em qualquer celular?", a: "Sim. O QR Code funciona em qualquer celular com câmera, e o NFC funciona na maioria dos smartphones modernos, Android e iPhone." },
@@ -57,6 +60,12 @@ const faqs = [
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const saveInterest = useServerFn(savePlaqueInterest);
+  const trackInterest = (productName: InterestProduct, source: InterestSource) => {
+    void saveInterest({ data: { productName, source } }).catch((error: unknown) => {
+      console.error("Não foi possível salvar o interesse da plaquinha.", error);
+    });
+  };
   return <>
     <header className="site-header">
       <div className="container-page flex h-full items-center justify-between gap-4">
@@ -66,7 +75,7 @@ function Index() {
           <a className="nav-link" href="#como-funciona">Como funciona</a>
           <a className="nav-link" href="#duvidas">Dúvidas</a>
           <a className="nav-social" href={instagramUrl()} target="_blank" rel="noopener noreferrer" aria-label="Abrir o Instagram @consultorgoogle_"><Instagram /></a>
-          <Button asChild variant="hero"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle /> FALE COM A GENTE <ArrowUpRight /></a></Button>
+          <Button asChild variant="hero"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "header")}><MessageCircle /> FALE COM A GENTE <ArrowUpRight /></a></Button>
         </nav>
         <div className="mobile-nav"><Button variant="ghost" size="icon" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
       </div>
@@ -82,7 +91,7 @@ function Index() {
             <h1>PLAQUINHAS<br /><em>INTELIGENTES</em><br />NFC E QR CODE<br />DINÂMICO</h1>
             <p className="hero-slogan">Tecnologia que conecta seu negócio.</p>
             <p className="hero-description">Facilite a experiência dos seus clientes com soluções inteligentes para avaliações no Google, seguidores no Instagram, cardápios digitais e pagamentos via Pix.</p>
-            <div className="hero-actions"><Button asChild variant="hero"><a href="#plaquinhas">CONHEÇA NOSSAS PLAQUINHAS <ArrowDown /></a></Button><Button asChild variant="heroOutline"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle /> FALE COM UM ESPECIALISTA</a></Button></div>
+            <div className="hero-actions"><Button asChild variant="hero"><a href="#plaquinhas">CONHEÇA NOSSAS PLAQUINHAS <ArrowDown /></a></Button><Button asChild variant="heroOutline"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "hero")}><MessageCircle /> FALE COM UM ESPECIALISTA</a></Button></div>
             <div className="hero-footnote"><span className="flex items-center gap-1.5"><MapPin size={13} /> Nova Friburgo e região</span><span className="flex items-center gap-1.5"><Check size={13} className="text-primary" /> Atendimento com Cássio</span></div>
             <div className="mt-7"><Brand /></div>
           </div>
@@ -92,12 +101,12 @@ function Index() {
       <section id="plaquinhas" className="catalog">
         <div className="container-page">
           <div className="catalog-top"><div><span className="eyebrow">CONEXÕES INTELIGENTES, POSSIBILIDADES REAIS</span><h2 className="section-heading">Uma plaquinha.<br />Novas possibilidades.</h2></div><p className="paper-description">Escolha a solução que combina com o seu negócio. Mais facilidade para seus clientes, mais oportunidades para você.</p></div>
-          <div className="product-grid">{products.map(product => <article key={product.name} className="product"><img className="product-photo" src={product.image} alt={`Plaquinha inteligente ${product.name} com NFC e QR Code`} loading="lazy" /><div className="product-body"><span className="product-tag">{product.tag}</span><h3>{product.name}</h3><p>{product.description}</p><div className="product-pricing"><strong>{plaquePrice}</strong><span>{purchaseConditions.includedServices.join(" e ")} incluídas</span></div><a className="product-link" href={whatsappUrl(product.name)} target="_blank" rel="noopener noreferrer" aria-label={`Quero minha plaquinha ${product.name}`}>QUERO ESSA PLAQUINHA <ArrowUpRight size={17} /></a></div></article>)}</div>
+          <div className="product-grid">{products.map(product => <article key={product.name} className="product"><img className="product-photo" src={product.image} alt={`Plaquinha inteligente ${product.name} com NFC e QR Code`} loading="lazy" /><div className="product-body"><span className="product-tag">{product.tag}</span><h3>{product.name}</h3><p>{product.description}</p><div className="product-pricing"><strong>{plaquePrice}</strong><span>{purchaseConditions.includedServices.join(" e ")} incluídas</span></div><a className="product-link" href={whatsappUrl(product.name)} target="_blank" rel="noopener noreferrer" aria-label={`Quero minha plaquinha ${product.name}`} onClick={() => trackInterest(product.name, "catalog")}>QUERO ESSA PLAQUINHA <ArrowUpRight size={17} /></a></div></article>)}</div>
         </div>
       </section>
       <section id="condicoes" className="purchase-section" aria-labelledby="purchase-heading">
         <div className="container-page">
-          <div className="purchase-top"><div><span className="eyebrow text-primary">DO SEU JEITO, PRONTA PARA CONECTAR</span><h2 id="purchase-heading" className="section-heading">Condições de compra</h2></div><Button asChild variant="hero"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle /> PEDIR PELO WHATSAPP <ArrowUpRight /></a></Button></div>
+          <div className="purchase-top"><div><span className="eyebrow text-primary">DO SEU JEITO, PRONTA PARA CONECTAR</span><h2 id="purchase-heading" className="section-heading">Condições de compra</h2></div><Button asChild variant="hero"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "purchase")}><MessageCircle /> PEDIR PELO WHATSAPP <ArrowUpRight /></a></Button></div>
           <dl className="purchase-grid">
             <div><dt><CreditCard aria-hidden="true" /> Pagamento</dt><dd>{purchaseConditions.paymentMethods.join(", ")}.</dd></div>
             <div><dt><Truck aria-hidden="true" /> Entrega</dt><dd>Atendemos {purchaseConditions.delivery.region}. {purchaseConditions.delivery.note}</dd></div>
@@ -111,7 +120,7 @@ function Index() {
             <span className="eyebrow text-primary"><span className="eyebrow-dot" /> VEJA EM AÇÃO</span>
             <h2 className="section-heading">A conexão acontece<br />em segundos.</h2>
             <p className="video-description">Assista como é simples: o cliente aproxima o celular ou escaneia o QR Code da plaquinha e acessa na hora a avaliação, o perfil, o cardápio ou o Pix do seu negócio.</p>
-            <Button asChild variant="hero"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle /> QUERO MINHA PLAQUINHA <ArrowUpRight /></a></Button>
+            <Button asChild variant="hero"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "video")}><MessageCircle /> QUERO MINHA PLAQUINHA <ArrowUpRight /></a></Button>
           </div>
           <div className="video-stack">
             <figure className="video-frame">
@@ -132,15 +141,15 @@ function Index() {
             <span className="eyebrow text-primary"><span className="eyebrow-dot" /> PERGUNTAS FREQUENTES</span>
             <h2 className="section-heading">Ficou alguma dúvida?</h2>
             <p className="faq-description">Reunimos as respostas para as perguntas mais comuns sobre as plaquinhas inteligentes.</p>
-            <Button asChild variant="heroOutline"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle /> FALAR COM O CÁSSIO</a></Button>
+            <Button asChild variant="heroOutline"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "faq")}><MessageCircle /> FALAR COM O CÁSSIO</a></Button>
           </div>
           <div className="faq-list">
             {faqs.map(faq => <details key={faq.q} className="faq-item"><summary>{faq.q}<ChevronDown aria-hidden="true" /></summary><p>{faq.a}</p></details>)}
           </div>
         </div>
       </section>
-      <section id="contato" className="contact-section"><div className="container-page contact-inner"><div><span className="eyebrow">PLACASMARTNF — TECNOLOGIA QUE CONECTA SEU NEGÓCIO!</span><h2>Seu negócio merece<br />essa conexão.</h2><p>Sua empresa merece uma experiência mais moderna, inteligente e profissional.<br />Modernize seu negócio com tecnologia!</p></div><div><Button asChild variant="ink"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle /> FALE COM UM ESPECIALISTA <ArrowUpRight /></a></Button><p className="mt-3 text-center">Cássio Domingos · (22) 98160-5225</p><a className="contact-instagram" href={instagramUrl()} target="_blank" rel="noopener noreferrer"><Instagram size={16} /> SEGUIR @consultorgoogle_</a></div></div></section>
+      <section id="contato" className="contact-section"><div className="container-page contact-inner"><div><span className="eyebrow">PLACASMARTNF — TECNOLOGIA QUE CONECTA SEU NEGÓCIO!</span><h2>Seu negócio merece<br />essa conexão.</h2><p>Sua empresa merece uma experiência mais moderna, inteligente e profissional.<br />Modernize seu negócio com tecnologia!</p></div><div><Button asChild variant="ink"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "contact")}><MessageCircle /> FALE COM UM ESPECIALISTA <ArrowUpRight /></a></Button><p className="mt-3 text-center">Cássio Domingos · (22) 98160-5225</p><a className="contact-instagram" href={instagramUrl()} target="_blank" rel="noopener noreferrer"><Instagram size={16} /> SEGUIR @consultorgoogle_</a></div></div></section>
     </main>
-    <footer className="site-footer"><div className="container-page"><div className="footer-main"><div><a href="#inicio" aria-label="PlacaSmartNF início"><Brand /></a><p className="mt-3 text-xs text-muted-foreground">Tecnologia que conecta seu negócio.</p></div><div className="footer-contact"><p className="font-semibold text-foreground">Vamos conectar seu negócio?</p><p>Responsável pelo atendimento: Cássio Domingos.</p><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp: (22) 98160-5225.</a><a href={instagramUrl()} target="_blank" rel="noopener noreferrer">Instagram: @consultorgoogle_.</a><p>Atendimento em Nova Friburgo e região.</p></div></div><div className="footer-bottom"><p>© PlacaSmartNF. Todos os direitos reservados.</p><p className="font-semibold text-foreground">MODERNIZE. CONECTE. DESTAQUE-SE!</p></div></div></footer>
+    <footer className="site-footer"><div className="container-page"><div className="footer-main"><div><a href="#inicio" aria-label="PlacaSmartNF início"><Brand /></a><p className="mt-3 text-xs text-muted-foreground">Tecnologia que conecta seu negócio.</p></div><div className="footer-contact"><p className="font-semibold text-foreground">Vamos conectar seu negócio?</p><p>Responsável pelo atendimento: Cássio Domingos.</p><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "footer")}>WhatsApp: (22) 98160-5225.</a><a href={instagramUrl()} target="_blank" rel="noopener noreferrer">Instagram: @consultorgoogle_.</a><p>Atendimento em Nova Friburgo e região.</p></div></div><div className="footer-bottom"><p>© PlacaSmartNF. Todos os direitos reservados.</p><p className="font-semibold text-foreground">MODERNIZE. CONECTE. DESTAQUE-SE!</p></div></div></footer>
   </>;
 }

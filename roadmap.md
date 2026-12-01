@@ -1,4 +1,6 @@
 # Tasks
+- [ ] Save every plaque-interest CTA privately while preserving the WhatsApp journey.
+- [ ] Send the owner an email for each saved interest — blocked until the recipient address and a verified sender domain are supplied.
 - [x] Replace catalogue photos with the six supplied originals, separate Google Azul and Google Preta, and preserve each WhatsApp enquiry.
 - [x] Show approved per-model pricing and purchase conditions, and verify the WhatsApp journey.
 - [ ] Make photo and video addresses portable to GitHub/Vercel and verify media loads.
