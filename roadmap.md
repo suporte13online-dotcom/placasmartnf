@@ -1,9 +1,9 @@
 # Tasks
-- [ ] Save every plaque-interest CTA privately while preserving the WhatsApp journey.
-- [ ] Send the owner an email for each saved interest — blocked until the recipient address and a verified sender domain are supplied.
+- [x] Save every plaque-interest CTA privately while preserving the WhatsApp journey.
+- [ ] Send the owner an email for each saved interest — recipient supplied; blocked until a verified sender domain is configured.
 - [x] Replace catalogue photos with the six supplied originals, separate Google Azul and Google Preta, and preserve each WhatsApp enquiry.
 - [x] Show approved per-model pricing and purchase conditions, and verify the WhatsApp journey.
-- [ ] Make photo and video addresses portable to GitHub/Vercel and verify media loads.
+- [x] Make photo and video addresses portable to GitHub/Vercel and verify media loads.
 - [x] Build the PlacaSmartNF page using the supplied identity, photographs and WhatsApp contact.
 - [x] Verify catalogue, contact links and desktop/mobile display.
 - [x] Add the user-uploaded video to the page as a browsing illustration (CDN asset + video section).
