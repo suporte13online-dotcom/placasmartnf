@@ -98,10 +98,10 @@ function Index() {
           <div className="hero-shade" />
           <div className="hero-copy reveal">
             <div className="eyebrow text-primary"><span className="eyebrow-dot" /> MODERNIZE SEU NEGÓCIO COM TECNOLOGIA!</div>
-            <h1>PLAQUINHAS<br /><em>INTELIGENTES</em><br />NFC E QR CODE<br />DINÂMICO</h1>
+            <h1>PLAQUINHAS E CARTÕES<br /><em>INTELIGENTES</em><br />NFC E QR CODE<br />DINÂMICO</h1>
             <p className="hero-slogan">Tecnologia que conecta seu negócio.</p>
             <p className="hero-description">Facilite a experiência dos seus clientes com soluções inteligentes para avaliações no Google, seguidores no Instagram, cardápios digitais e pagamentos via Pix.</p>
-            <div className="hero-actions"><Button asChild variant="hero"><a href="#plaquinhas">CONHEÇA NOSSAS PLAQUINHAS <ArrowDown /></a></Button><Button asChild variant="heroOutline"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "hero")}><MessageCircle /> FALE COM UM ESPECIALISTA</a></Button></div>
+            <div className="hero-actions"><Button asChild variant="hero"><a href="#plaquinhas">CONHEÇA NOSSOS PRODUTOS <ArrowDown /></a></Button><Button asChild variant="heroOutline"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "hero")}><MessageCircle /> FALE COM UM ESPECIALISTA</a></Button></div>
             <div className="hero-footnote"><span className="flex items-center gap-1.5"><MapPin size={13} /> Nova Friburgo e região</span><span className="flex items-center gap-1.5"><Check size={13} className="text-primary" /> Atendimento com Cássio</span></div>
             <div className="mt-7"><Brand /></div>
           </div>
