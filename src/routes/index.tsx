@@ -20,6 +20,8 @@ import videoApresentacao from "@/assets/video-apresentacao.mp4.asset.json";
 import videoPoster from "@/assets/video-apresentacao-poster.jpg.asset.json";
 import videoConexao from "@/assets/video-conexao.mp4.asset.json";
 import videoConexaoPoster from "@/assets/video-conexao-poster.jpg.asset.json";
+import videoCartoes from "@/assets/cartoes-demonstracao.mp4.asset.json";
+import videoCartoesPoster from "@/assets/cartoes-demonstracao-poster.jpg.asset.json";
 import cartaoGoogle from "@/assets/cartao-google.jpg.asset.json";
 import cartaoInstagram from "@/assets/cartao-instagram.jpg.asset.json";
 import cartaoWhatsapp from "@/assets/cartao-whatsapp.jpg.asset.json";
@@ -146,6 +148,10 @@ function Index() {
             <figure className="video-frame">
               <video src={mediaUrl(videoConexao)} poster={mediaUrl(videoConexaoPoster)} autoPlay muted loop playsInline preload="metadata" aria-label="Vídeo mostrando um celular conectando à plaquinha inteligente PlacaSmartNF" />
               <figcaption className="video-caption">Na prática</figcaption>
+            </figure>
+            <figure className="video-frame">
+              <video src={mediaUrl(videoCartoes)} poster={mediaUrl(videoCartoesPoster)} autoPlay muted loop playsInline preload="metadata" aria-label="Vídeo mostrando os cartões inteligentes PlacaSmartNF" />
+              <figcaption className="video-caption">Cartões inteligentes</figcaption>
             </figure>
           </div>
         </div>
