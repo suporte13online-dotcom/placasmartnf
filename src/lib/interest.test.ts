@@ -4,9 +4,14 @@ import {
   interestSources,
   plaqueInterestSchema,
   plaqueModels,
+  smartCardModels,
 } from "./interest";
 
 describe("Plaque interest records", () => {
+  it.each(smartCardModels)("stores %s distinctly from a plaque", (productName) => {
+    expect(plaqueInterestSchema.parse({ productName, source: "catalog" })).toEqual({ productName, source: "catalog" });
+    expect(plaqueModels.some((model) => String(model) === productName)).toBe(false);
+  });
   it.each(plaqueModels)("accepts the catalogue model %s", (productName) => {
     expect(plaqueInterestSchema.parse({ productName, source: "catalog" })).toEqual({
       productName,

@@ -34,3 +34,4 @@ use the editor.
 - Serve original uploaded product photographs through asset pointers; every enquiry opens WhatsApp and records a private interest in Lovable Cloud without customer accounts or public read access.
 - Resolve asset pointers through the shared media URL helper against the public Lovable origin so photos, posters and videos also load on external hosts without Lovable's asset proxy.
 - Keep purchase terms in a shared browser-safe module used by the catalogue and conditions section, with concrete rule tests to prevent inconsistent commercial information.
+- Smart cards use a separate anchored catalogue and card-specific WhatsApp helper; prefix stored card model names to distinguish them from plaques in the shared private interest inbox.

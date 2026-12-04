@@ -13,3 +13,10 @@ export const plaquePrice = new Intl.NumberFormat("pt-BR", {
   currency: "BRL",
   maximumFractionDigits: 0,
 }).format(purchaseConditions.priceBrl);
+
+export const smartCardPriceBrl = 70;
+export const smartCardPrice = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0,
+}).format(smartCardPriceBrl);

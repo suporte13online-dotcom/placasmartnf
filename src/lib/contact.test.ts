@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { instagramUrl, whatsappUrl } from "./contact";
+import { instagramUrl, whatsappCardUrl, whatsappUrl } from "./contact";
 
 describe("Official WhatsApp contact", () => {
   it("sends enquiries to the supplied (22) 98160-5225 number", () => {
@@ -15,5 +15,13 @@ describe("Official WhatsApp contact", () => {
 describe("Official Instagram contact", () => {
   it("opens the supplied @consultorgoogle_ profile directly", () => {
     expect(instagramUrl()).toBe("https://www.instagram.com/consultorgoogle_/");
+  });
+});
+
+describe("Smart card enquiries", () => {
+  it.each(["Google", "Instagram", "WhatsApp"])("identifies the %s card at the same official contact", (model) => {
+    const url = new URL(whatsappCardUrl(model));
+    expect(url.pathname).toBe("/5522981605225");
+    expect(url.searchParams.get("text")).toBe(`Olá, Cássio! Tenho interesse no cartão inteligente ${model} da PlacaSmartNF.`);
   });
 });

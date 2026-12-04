@@ -12,3 +12,8 @@ export function whatsappUrl(model?: string) {
     : "Olá, Cássio! Gostaria de conhecer as plaquinhas inteligentes da PlacaSmartNF.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+export function whatsappCardUrl(model: string) {
+  const message = `Olá, Cássio! Tenho interesse no cartão inteligente ${model} da PlacaSmartNF.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}

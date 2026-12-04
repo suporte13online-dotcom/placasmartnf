@@ -3,11 +3,11 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Check, ChevronDown, CreditCard, Instagram, Menu, MessageCircle, Nfc, QrCode, Smartphone, MapPin, Truck, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { instagramUrl, whatsappUrl } from "@/lib/contact";
+import { instagramUrl, whatsappCardUrl, whatsappUrl } from "@/lib/contact";
 import { mediaUrl } from "@/lib/media";
 import { GENERAL_INTEREST, type InterestProduct, type InterestSource } from "@/lib/interest";
 import { savePlaqueInterest } from "@/lib/interest.functions";
-import { plaquePrice, purchaseConditions } from "@/lib/purchase";
+import { plaquePrice, purchaseConditions, smartCardPrice } from "@/lib/purchase";
 import hero from "@/assets/hero.jpg.asset.json";
 import googleAzul from "@/assets/google-azul-atual.jpeg.asset.json";
 import googlePreta from "@/assets/google-preta-atual.jpeg.asset.json";
@@ -20,13 +20,16 @@ import videoApresentacao from "@/assets/video-apresentacao.mp4.asset.json";
 import videoPoster from "@/assets/video-apresentacao-poster.jpg.asset.json";
 import videoConexao from "@/assets/video-conexao.mp4.asset.json";
 import videoConexaoPoster from "@/assets/video-conexao-poster.jpg.asset.json";
+import cartaoGoogle from "@/assets/cartao-google.jpg.asset.json";
+import cartaoInstagram from "@/assets/cartao-instagram.jpg.asset.json";
+import cartaoWhatsapp from "@/assets/cartao-whatsapp.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "PlacaSmartNF | Plaquinhas Inteligentes NFC e QR Code" },
-    { name: "description", content: "Modernize seu negócio com plaquinhas NFC e QR Code para Google, Instagram, cardápios digitais e Pix. Atendimento com Cássio em Nova Friburgo e região." },
-    { property: "og:title", content: "PlacaSmartNF — Plaquinhas Inteligentes NFC e QR Code" },
-    { property: "og:description", content: "Tecnologia que conecta seu negócio. Conheça os modelos Google, Instagram, Cardápio e Pix." },
+    { title: "PlacaSmartNF | Plaquinhas e Cartões Inteligentes" },
+    { name: "description", content: "Plaquinhas NFC e QR Code por R$ 100 e cartões inteligentes Google, Instagram e WhatsApp por R$ 70. Atendimento em Nova Friburgo e região." },
+    { property: "og:title", content: "PlacaSmartNF — Plaquinhas e Cartões Inteligentes" },
+    { property: "og:description", content: "Tecnologia que conecta seu negócio. Conheça as plaquinhas e os cartões inteligentes Google, Instagram e WhatsApp." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
     { property: "og:image", content: mediaUrl(hero) },
@@ -58,6 +61,12 @@ const faqs = [
   { q: "Quanto tempo a plaquinha dura?", a: "Ela é feita em material resistente e não tem validade: sem bateria e sem partes que desgastam com o uso." },
 ];
 
+const smartCards = [
+  { name: "Google", interest: "Cartão Google", tag: "Mais avaliações", image: mediaUrl(cartaoGoogle), description: "Leve a avaliação do seu negócio até o cliente. Com um toque por NFC ou a leitura do QR Code, o cartão abre a página de avaliações no Google." },
+  { name: "Instagram", interest: "Cartão Instagram", tag: "Mais conexões", image: mediaUrl(cartaoInstagram), description: "Seu perfil sempre à mão. O cliente aproxima o celular do cartão ou escaneia o QR Code para acessar seu Instagram e acompanhar o seu negócio." },
+  { name: "WhatsApp", interest: "Cartão WhatsApp", tag: "Mais atendimento", image: mediaUrl(cartaoWhatsapp), description: "Transforme cada encontro em uma conversa. Com NFC ou QR Code, o cartão leva o cliente direto ao WhatsApp do seu negócio para tirar dúvidas e pedir informações." },
+] as const;
+
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const saveInterest = useServerFn(savePlaqueInterest);
@@ -72,6 +81,7 @@ function Index() {
         <a href="#inicio" aria-label="PlacaSmartNF início"><Brand /></a>
         <nav aria-label="Navegação principal" className="desktop-nav flex items-center gap-8">
           <a className="nav-link" href="#plaquinhas">Nossas plaquinhas</a>
+          <a className="nav-link" href="#cartoes">Cartões inteligentes</a>
           <a className="nav-link" href="#como-funciona">Como funciona</a>
           <a className="nav-link" href="#duvidas">Dúvidas</a>
           <a className="nav-social" href={instagramUrl()} target="_blank" rel="noopener noreferrer" aria-label="Abrir o Instagram @consultorgoogle_"><Instagram /></a>
@@ -80,7 +90,7 @@ function Index() {
         <div className="mobile-nav"><Button variant="ghost" size="icon" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
       </div>
     </header>
-    {menuOpen && <nav aria-label="Navegação móvel" className="mobile-nav border-b border-border bg-background px-5 py-5"><div className="flex flex-col gap-5"><a href="#plaquinhas" onClick={() => setMenuOpen(false)}>Nossas plaquinhas</a><a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a><a href="#duvidas" onClick={() => setMenuOpen(false)}>Dúvidas</a><a href="#contato" onClick={() => setMenuOpen(false)}>Fale com a gente</a><a href={instagramUrl()} target="_blank" rel="noopener noreferrer">Instagram @consultorgoogle_</a></div></nav>}
+    {menuOpen && <nav aria-label="Navegação móvel" className="mobile-nav border-b border-border bg-background px-5 py-5"><div className="flex flex-col gap-5"><a href="#plaquinhas" onClick={() => setMenuOpen(false)}>Nossas plaquinhas</a><a href="#cartoes" onClick={() => setMenuOpen(false)}>Cartões inteligentes</a><a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a><a href="#duvidas" onClick={() => setMenuOpen(false)}>Dúvidas</a><a href="#contato" onClick={() => setMenuOpen(false)}>Fale com a gente</a><a href={instagramUrl()} target="_blank" rel="noopener noreferrer">Instagram @consultorgoogle_</a></div></nav>}
     <main>
       <section id="inicio" className="hero">
         <div className="container-page hero-inner">
@@ -102,6 +112,12 @@ function Index() {
         <div className="container-page">
           <div className="catalog-top"><div><span className="eyebrow">CONEXÕES INTELIGENTES, POSSIBILIDADES REAIS</span><h2 className="section-heading">Uma plaquinha.<br />Novas possibilidades.</h2></div><p className="paper-description">Escolha a solução que combina com o seu negócio. Mais facilidade para seus clientes, mais oportunidades para você.</p></div>
           <div className="product-grid">{products.map(product => <article key={product.name} className="product"><img className="product-photo" src={product.image} alt={`Plaquinha inteligente ${product.name} com NFC e QR Code`} loading="lazy" /><div className="product-body"><span className="product-tag">{product.tag}</span><h3>{product.name}</h3><p>{product.description}</p><div className="product-pricing"><strong>{plaquePrice}</strong><span>{purchaseConditions.includedServices.join(" e ")} incluídas</span></div><a className="product-link" href={whatsappUrl(product.name)} target="_blank" rel="noopener noreferrer" aria-label={`Quero minha plaquinha ${product.name}`} onClick={() => trackInterest(product.name, "catalog")}>QUERO ESSA PLAQUINHA <ArrowUpRight size={17} /></a></div></article>)}</div>
+        </div>
+      </section>
+      <section id="cartoes" className="catalog smart-card-catalog" aria-labelledby="cards-heading">
+        <div className="container-page">
+          <div className="catalog-top"><div><span className="eyebrow">NOVOS PRODUTOS · NFC E QR CODE</span><h2 id="cards-heading" className="section-heading">Cartões inteligentes</h2></div><p className="paper-description">A mesma conexão das plaquinhas, agora em cartão. Aproxime o celular ou escaneie o QR Code para acessar o seu negócio.</p></div>
+          <div className="product-grid smart-card-grid">{smartCards.map(card => <article key={card.name} className="product"><img className="product-photo smart-card-photo" src={card.image} alt={`Cartão inteligente ${card.name} com NFC e QR Code`} loading="lazy" /><div className="product-body"><span className="product-tag">{card.tag}</span><h3>{card.name}</h3><p>{card.description}</p><div className="product-pricing"><strong>{smartCardPrice}</strong></div><Button asChild variant="ghost" className="product-link smart-card-link"><a href={whatsappCardUrl(card.name)} target="_blank" rel="noopener noreferrer" aria-label={`Quero meu cartão ${card.name}`} onClick={() => trackInterest(card.interest, "catalog")}>QUERO ESSE CARTÃO <ArrowUpRight size={17} /></a></Button></div></article>)}</div>
         </div>
       </section>
       <section id="condicoes" className="purchase-section" aria-labelledby="purchase-heading">

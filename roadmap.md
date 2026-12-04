@@ -1,4 +1,5 @@
 # Tasks
+- [x] Add Google, Instagram and WhatsApp smart cards with black photo backgrounds, R$ 70 pricing, model-specific WhatsApp messages and private interest capture.
 - [x] Save every plaque-interest CTA privately while preserving the WhatsApp journey.
 - [ ] Send the owner an email for each saved interest — recipient supplied; blocked until a verified sender domain is configured.
 - [x] Replace catalogue photos with the six supplied originals, separate Google Azul and Google Preta, and preserve each WhatsApp enquiry.

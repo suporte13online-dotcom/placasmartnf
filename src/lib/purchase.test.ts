@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { plaquePrice, purchaseConditions } from "./purchase";
+import { plaquePrice, purchaseConditions, smartCardPriceBrl } from "./purchase";
 
 describe("Approved purchase conditions", () => {
+  it("charges R$ 70 per smart card without changing plaque pricing", () => {
+    expect(smartCardPriceBrl).toBe(70);
+    expect(purchaseConditions.priceBrl).toBe(100);
+  });
   it("charges R$ 100 per plaque", () => {
     expect(purchaseConditions.priceBrl).toBe(100);
   });

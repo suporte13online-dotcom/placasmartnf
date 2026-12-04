@@ -11,7 +11,8 @@ export const plaqueModels = [
 ] as const;
 
 export const GENERAL_INTEREST = "Atendimento geral";
-export const interestProducts = [...plaqueModels, GENERAL_INTEREST] as const;
+export const smartCardModels = ["Cartão Google", "Cartão Instagram", "Cartão WhatsApp"] as const;
+export const interestProducts = [...plaqueModels, ...smartCardModels, GENERAL_INTEREST] as const;
 export const interestSources = [
   "catalog",
   "header",
