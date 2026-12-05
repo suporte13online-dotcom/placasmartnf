@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Check, ChevronDown, CreditCard, Instagram, Menu, MessageCircle, Nfc, QrCode, Smartphone, MapPin, Truck, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { instagramUrl, whatsappCardUrl, whatsappUrl } from "@/lib/contact";
@@ -28,10 +28,10 @@ import cartaoWhatsapp from "@/assets/cartao-whatsapp.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "PlacaSmartNF | Plaquinhas e Cartões Inteligentes" },
-    { name: "description", content: "Plaquinhas NFC e QR Code por R$ 100 e cartões inteligentes Google, Instagram e WhatsApp por R$ 70. Atendimento em Nova Friburgo e região." },
-    { property: "og:title", content: "PlacaSmartNF — Plaquinhas e Cartões Inteligentes" },
-    { property: "og:description", content: "Tecnologia que conecta seu negócio. Conheça as plaquinhas e os cartões inteligentes Google, Instagram e WhatsApp." },
+    { title: "Plaquinhas NFC e Cartões Inteligentes em Nova Friburgo | PlacaSmartNF" },
+    { name: "description", content: "Plaquinhas NFC e QR Code por R$ 100 e cartões inteligentes por R$ 70 em Nova Friburgo e região. Personalização e configuração incluídas." },
+    { property: "og:title", content: "Plaquinhas NFC e Cartões Inteligentes em Nova Friburgo | PlacaSmartNF" },
+    { property: "og:description", content: "Tecnologia que conecta seu negócio em Nova Friburgo e região. Conheça as plaquinhas e os cartões inteligentes Google, Instagram e WhatsApp." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
     { property: "og:image", content: mediaUrl(hero) },
@@ -42,6 +42,41 @@ export const Route = createFileRoute("/")({
 
 function Brand() {
   return <span className="brand"><Nfc className="brand-icon" aria-hidden="true" />Placa<strong>Smart</strong>NF</span>;
+}
+
+function LazyVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const loadVideo = () => {
+      if (video.getAttribute("src")) return;
+      video.src = src;
+      video.load();
+      void video.play().catch(() => {
+        // O navegador pode exigir uma interação; o vídeo continua disponível com o pôster.
+      });
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      loadVideo();
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        loadVideo();
+        observer.disconnect();
+      }
+    }, { rootMargin: "300px 0px" });
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [src]);
+
+  return <video ref={videoRef} poster={poster} autoPlay muted loop playsInline preload="none" aria-label={label} />;
 }
 
 const products = [
@@ -102,7 +137,7 @@ function Index() {
             <div className="eyebrow text-primary"><span className="eyebrow-dot" /> MODERNIZE SEU NEGÓCIO COM TECNOLOGIA!</div>
             <h1>PLAQUINHAS E CARTÕES<br /><em>INTELIGENTES</em><br />NFC E QR CODE<br />DINÂMICO</h1>
             <p className="hero-slogan">Tecnologia que conecta seu negócio.</p>
-            <p className="hero-description">Facilite a experiência dos seus clientes com soluções inteligentes para avaliações no Google, seguidores no Instagram, cardápios digitais e pagamentos via Pix.</p>
+            <p className="hero-description">Plaquinhas NFC e cartões inteligentes em Nova Friburgo e região para facilitar avaliações no Google, conexões no Instagram, cardápios digitais, pagamentos via Pix e muito mais.</p>
             <div className="hero-actions"><Button asChild variant="hero"><a href="#plaquinhas">CONHEÇA NOSSOS PRODUTOS <ArrowDown /></a></Button><Button asChild variant="heroOutline"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "hero")}><MessageCircle /> FALE COM UM ESPECIALISTA</a></Button></div>
             <div className="hero-footnote"><span className="flex items-center gap-1.5"><MapPin size={13} /> Nova Friburgo e região</span><span className="flex items-center gap-1.5"><Check size={13} className="text-primary" /> Atendimento com Cássio</span></div>
             <div className="mt-7"><Brand /></div>
@@ -142,15 +177,15 @@ function Index() {
           </div>
           <div className="video-stack">
             <figure className="video-frame">
-              <video src={mediaUrl(videoApresentacao)} poster={mediaUrl(videoPoster)} autoPlay muted loop playsInline preload="metadata" aria-label="Vídeo apresentando os modelos de plaquinha inteligente PlacaSmartNF" />
+              <LazyVideo src={mediaUrl(videoApresentacao)} poster={mediaUrl(videoPoster)} label="Vídeo apresentando os modelos de plaquinha inteligente PlacaSmartNF" />
               <figcaption className="video-caption">Os modelos</figcaption>
             </figure>
             <figure className="video-frame">
-              <video src={mediaUrl(videoConexao)} poster={mediaUrl(videoConexaoPoster)} autoPlay muted loop playsInline preload="metadata" aria-label="Vídeo mostrando um celular conectando à plaquinha inteligente PlacaSmartNF" />
+              <LazyVideo src={mediaUrl(videoConexao)} poster={mediaUrl(videoConexaoPoster)} label="Vídeo mostrando um celular conectando à plaquinha inteligente PlacaSmartNF" />
               <figcaption className="video-caption">Na prática</figcaption>
             </figure>
             <figure className="video-frame">
-              <video src={mediaUrl(videoCartoes)} poster={mediaUrl(videoCartoesPoster)} autoPlay muted loop playsInline preload="metadata" aria-label="Vídeo mostrando os cartões inteligentes PlacaSmartNF" />
+              <LazyVideo src={mediaUrl(videoCartoes)} poster={mediaUrl(videoCartoesPoster)} label="Vídeo mostrando os cartões inteligentes PlacaSmartNF" />
               <figcaption className="video-caption">Cartões inteligentes</figcaption>
             </figure>
           </div>
