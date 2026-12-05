@@ -2,6 +2,8 @@ export const WHATSAPP_NUMBER = "5522981605225";
 
 export const INSTAGRAM_HANDLE = "consultorgoogle_";
 
+export const GOOGLE_REVIEW_URL = "https://g.page/r/CW0guWAmU5-9EAE/review";
+
 export function instagramUrl() {
   return `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 }

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Check, ChevronDown, CreditCard, Instagram, Menu, MessageCircle, Nfc, QrCode, Smartphone, MapPin, Truck, X, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, ChevronDown, CreditCard, Instagram, Menu, MessageCircle, Nfc, QrCode, Smartphone, MapPin, Star, Truck, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { instagramUrl, whatsappCardUrl, whatsappUrl } from "@/lib/contact";
+import { GOOGLE_REVIEW_URL, instagramUrl, whatsappCardUrl, whatsappUrl } from "@/lib/contact";
 import { mediaUrl } from "@/lib/media";
 import { GENERAL_INTEREST, type InterestProduct, type InterestSource } from "@/lib/interest";
 import { savePlaqueInterest } from "@/lib/interest.functions";
@@ -205,7 +205,7 @@ function Index() {
           </div>
         </div>
       </section>
-      <section id="contato" className="contact-section"><div className="container-page contact-inner"><div><span className="eyebrow">PLACASMARTNF — TECNOLOGIA QUE CONECTA SEU NEGÓCIO!</span><h2>Seu negócio merece<br />essa conexão.</h2><p>Sua empresa merece uma experiência mais moderna, inteligente e profissional.<br />Modernize seu negócio com tecnologia!</p></div><div><Button asChild variant="ink"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "contact")}><MessageCircle /> FALE COM UM ESPECIALISTA <ArrowUpRight /></a></Button><p className="mt-3 text-center">Cássio Domingos · (22) 98160-5225</p><a className="contact-instagram" href={instagramUrl()} target="_blank" rel="noopener noreferrer"><Instagram size={16} /> SEGUIR @consultorgoogle_</a></div></div></section>
+      <section id="contato" className="contact-section"><div className="container-page contact-inner"><div><span className="eyebrow">PLACASMARTNF — TECNOLOGIA QUE CONECTA SEU NEGÓCIO!</span><h2>Seu negócio merece<br />essa conexão.</h2><p>Sua empresa merece uma experiência mais moderna, inteligente e profissional.<br />Modernize seu negócio com tecnologia!</p></div><div><Button asChild variant="ink"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "contact")}><MessageCircle /> FALE COM UM ESPECIALISTA <ArrowUpRight /></a></Button><p className="mt-3 text-center">Cássio Domingos · (22) 98160-5225</p><a className="contact-instagram" href={instagramUrl()} target="_blank" rel="noopener noreferrer"><Instagram size={16} /> SEGUIR @consultorgoogle_</a><Button asChild variant="ink" className="mt-4 w-full"><a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer"><Star /> AVALIE NO GOOGLE <ArrowUpRight /></a></Button></div></div></section>
     </main>
     <footer className="site-footer"><div className="container-page"><div className="footer-main"><div><a href="#inicio" aria-label="PlacaSmartNF início"><Brand /></a><p className="mt-3 text-xs text-muted-foreground">Tecnologia que conecta seu negócio.</p></div><div className="footer-contact"><p className="font-semibold text-foreground">Vamos conectar seu negócio?</p><p>Responsável pelo atendimento: Cássio Domingos.</p><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "footer")}>WhatsApp: (22) 98160-5225.</a><a href={instagramUrl()} target="_blank" rel="noopener noreferrer">Instagram: @consultorgoogle_.</a><p>Atendimento em Nova Friburgo e região.</p></div></div><div className="footer-bottom"><p>© PlacaSmartNF. Todos os direitos reservados.</p><p className="font-semibold text-foreground">MODERNIZE. CONECTE. DESTAQUE-SE!</p></div></div></footer>
   </>;

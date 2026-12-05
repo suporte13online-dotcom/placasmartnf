@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { instagramUrl, whatsappCardUrl, whatsappUrl } from "./contact";
+import { GOOGLE_REVIEW_URL, instagramUrl, whatsappCardUrl, whatsappUrl } from "./contact";
 
 describe("Official WhatsApp contact", () => {
   it("sends enquiries to the supplied (22) 98160-5225 number", () => {
@@ -15,6 +15,12 @@ describe("Official WhatsApp contact", () => {
 describe("Official Instagram contact", () => {
   it("opens the supplied @consultorgoogle_ profile directly", () => {
     expect(instagramUrl()).toBe("https://www.instagram.com/consultorgoogle_/");
+  });
+});
+
+describe("Official Google reviews", () => {
+  it("opens the supplied direct review page", () => {
+    expect(GOOGLE_REVIEW_URL).toBe("https://g.page/r/CW0guWAmU5-9EAE/review");
   });
 });
 

@@ -1,6 +1,6 @@
 # Tasks
 - [x] Corrigir a rolagem lateral do hero em tablets, carregar vídeos só perto da exibição e reforçar o SEO local de Nova Friburgo.
-- [ ] Adicionar o link direto de avaliações do Google — aguardando o endereço fornecido pelo usuário.
+- [x] Adicionar o link direto de avaliações do Google fornecido pelo usuário na seção de contato.
 - [x] Add Google, Instagram and WhatsApp smart cards with black photo backgrounds, R$ 70 pricing, model-specific WhatsApp messages and private interest capture.
 - [x] Save every plaque-interest CTA privately while preserving the WhatsApp journey.
 - [ ] Send the owner an email for each saved interest — recipient supplied; blocked until a verified sender domain is configured.
