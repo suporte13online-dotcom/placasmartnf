@@ -231,6 +231,7 @@ h1,h2,h3,.brand { font-family: var(--font-display); letter-spacing: 0; }
 .video-frame { position: relative; flex-shrink: 0; }
 .video-frame::before { content: ""; position: absolute; inset: -16%; background: radial-gradient(circle, oklch(0.9 0.19 96 / 16%), transparent 65%); }
 .video-frame video { position: relative; display: block; width: 224px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; border: 1px solid var(--border); box-shadow: 0 0 0 8px var(--card), 0 30px 60px oklch(0 0 0 / 55%); }
+.video-frame-square video { width: 300px; aspect-ratio: 1 / 1; }
 .video-caption { position: relative; margin-top: 15px; text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted-foreground); }
 .how-section { padding: 75px 0; }
 .step-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 48px; margin-top: 44px; }
@@ -277,7 +278,7 @@ h1,h2,h3,.brand { font-family: var(--font-display); letter-spacing: 0; }
   .benefit-item { padding: 15px 0; font-size: 10px; gap: 8px; } .benefit-item svg { width: 19px; height: 19px; }
   .catalog,.how-section { padding: 50px 0; } .catalog-top { display: block; } .catalog-top p { margin-top: 18px; }
   .purchase-section { padding: 42px 0; } .purchase-top { flex-direction: column; align-items: flex-start; gap: 24px; } .purchase-grid { grid-template-columns: 1fr; gap: 22px; margin-top: 28px; } .product-pricing strong { font-size: 25px; } .product-pricing span { font-size: 10px; }
-  .video-section { padding: 50px 0; } .video-inner { flex-direction: column; gap: 40px; } .video-copy { max-width: 100%; } .video-stack { gap: 26px; } .video-frame video { width: min(210px, 58vw); }
+  .video-section { padding: 50px 0; } .video-inner { flex-direction: column; gap: 40px; } .video-copy { max-width: 100%; } .video-stack { gap: 26px; } .video-frame video { width: min(210px, 58vw); } .video-frame-square video { width: min(280px, 78vw); }
   .section-heading { font-size: 32px; } .product-grid { --plaque-min: 140px; gap: 14px; margin-top: 25px; } .product-body { padding: 16px 12px; } .product h3 { font-size: 20px; } .product p { font-size: 11px; min-height: 80px; } .product-link { font-size: 10px; } .product-tag { font-size: 9px; }
   .smart-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .smart-card-photo { padding: 10px; }

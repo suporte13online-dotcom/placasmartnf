@@ -176,7 +176,7 @@ function Index() {
             <Button asChild variant="hero"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackInterest(GENERAL_INTEREST, "video")}><MessageCircle /> QUERO MINHA PLAQUINHA <ArrowUpRight /></a></Button>
           </div>
           <div className="video-stack">
-            <figure className="video-frame">
+            <figure className="video-frame video-frame-square">
               <LazyVideo src={mediaUrl(videoApresentacao)} poster={mediaUrl(videoPoster)} label="Vídeo apresentando os modelos de plaquinha inteligente PlacaSmartNF" />
               <figcaption className="video-caption">Os modelos</figcaption>
             </figure>
