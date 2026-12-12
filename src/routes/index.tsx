@@ -131,7 +131,12 @@ function Index() {
     <main>
       <section id="inicio" className="hero">
         <div className="container-page hero-inner">
-          <img className="hero-photo" src={mediaUrl(hero)} alt="Apresentação das plaquinhas inteligentes Google, Cardápio, Pix e Instagram" fetchPriority="high" />
+          <video className="hero-photo" src={mediaUrl(videoApresentacao)} poster={mediaUrl(videoPoster)} autoPlay muted loop playsInline preload="auto" aria-label="Apresentação contínua dos modelos de plaquinhas inteligentes" onPause={(event) => {
+            // Retoma pausas automáticas ao rolar, sem forçar reprodução em abas suspensas.
+            if (document.visibilityState === "visible") {
+              void event.currentTarget.play().catch(() => {});
+            }
+          }} />
           <div className="hero-shade" />
           <div className="hero-copy reveal">
             <div className="eyebrow text-primary"><span className="eyebrow-dot" /> MODERNIZE SEU NEGÓCIO COM TECNOLOGIA!</div>

@@ -1,4 +1,5 @@
 # Tasks
+- [x] Trocar a foto principal pelo vídeo dos modelos, sem áudio e em repetição, preservando estrutura e posicionamento.
 - [x] Corrigir a rolagem lateral do hero em tablets, carregar vídeos só perto da exibição e reforçar o SEO local de Nova Friburgo.
 - [x] Adicionar o link direto de avaliações do Google fornecido pelo usuário na seção de contato.
 - [x] Add Google, Instagram and WhatsApp smart cards with black photo backgrounds, R$ 70 pricing, model-specific WhatsApp messages and private interest capture.
