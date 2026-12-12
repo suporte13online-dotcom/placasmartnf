@@ -177,7 +177,7 @@ h1,h2,h3,.brand { font-family: var(--font-display); letter-spacing: 0; }
 .nav-social svg { width: 20px; height: 20px; }
 .hero { background: var(--hero-background); position: relative; overflow: hidden; }
 .hero-inner { min-height: 650px; position: relative; display: flex; align-items: center; }
-.hero-photo { position: absolute; width: 62%; height: 100%; right: -6%; object-fit: contain; object-position: right center; }
+.hero-photo { position: absolute; width: 62%; height: 100%; right: 4%; object-fit: contain; object-position: center; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg,var(--hero-background) 0%,var(--hero-background) 32%,transparent 70%); }
 .hero-copy { position: relative; z-index: 1; width: 58%; padding: 58px 0 64px; }
 .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0; display: flex; align-items: center; gap: 9px; }
@@ -264,7 +264,7 @@ h1,h2,h3,.brand { font-family: var(--font-display); letter-spacing: 0; }
 .mobile-nav { display: none; }
 .reveal { animation: reveal .7s ease both; }
 @keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@media(max-width: 1000px) { .hero h1 { font-size: 48px; } .hero-copy { width: 64%; } .product-grid { gap: 18px; } .hero-photo { right: 0; } }
+@media(max-width: 1000px) { .hero h1 { font-size: 48px; } .hero-copy { width: 64%; } .product-grid { gap: 18px; } }
 @media(min-width: 641px) and (max-width: 1100px) { .desktop-nav { display: none; } .mobile-nav { display: block; } }
 @media(max-width: 640px) {
   .container-page { width: calc(100% - 40px); }
@@ -272,7 +272,7 @@ h1,h2,h3,.brand { font-family: var(--font-display); letter-spacing: 0; }
   .hero-inner { min-height: auto; display: block; padding-bottom: 180px; }
   .hero-copy { width: 100%; padding: 25px 0 10px; }
   .hero h1 { font-size: 38px; margin: 16px 0; } .hero-slogan { font-size: 17px; } .hero-description { font-size: 13px; }
-  .hero-photo { width: 100%; height: 220px; right: 0; bottom: 0; object-position: right bottom; }
+  .hero-photo { width: 100%; height: 220px; right: 0; bottom: 0; object-position: center bottom; }
   .hero-shade { background: linear-gradient(180deg,var(--hero-background) 0%,transparent 25%); top: auto; height: 220px; }
   .hero-actions { gap: 10px; margin-top: 22px; } .hero-footnote { gap: 13px; font-size: 10px; margin-top: 18px; }
   .benefit-item { padding: 15px 0; font-size: 10px; gap: 8px; } .benefit-item svg { width: 19px; height: 19px; }

@@ -35,4 +35,4 @@ use the editor.
 - Resolve asset pointers through the shared media URL helper against the public Lovable origin so photos, posters and videos also load on external hosts without Lovable's asset proxy.
 - Keep purchase terms in a shared browser-safe module used by the catalogue and conditions section, with concrete rule tests to prevent inconsistent commercial information.
 - Smart cards use a separate anchored catalogue and card-specific WhatsApp helper; prefix stored card model names to distinguish them from plaques in the shared private interest inbox.
-- Reuse the plaque-model video asset for the muted looping first-screen background and retain the existing hero-photo sizing rules to preserve layout.
+- Reuse the plaque-model video asset for the muted looping first-screen background; preserve its sizing and center its content with an inset on larger screens so it stays away from the page edge without moving text.
